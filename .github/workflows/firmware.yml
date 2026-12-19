@@ -19,8 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.11'
       - name: Set up uv
@@ -28,7 +28,7 @@ jobs:
         with:
           enable-cache: true
           cache-dependency-glob: requirements.txt
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/.platformio/.cache
           key: ${{ runner.os }}-pio-6.1.19-${{ hashFiles('firmware/custom/NerdMiner-CYD-Custom/platformio.ini', 'requirements.txt') }}
@@ -58,7 +58,7 @@ jobs:
           make -C firmware/custom/NerdMiner-CYD-Custom/tools/uisim THEME=1 render
           make -C firmware/custom/NerdMiner-CYD-Custom/tools/uisim THEME=2 render
       - name: Archive firmware
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ESP32-2432S028R-firmware-${{ github.sha }}
           path: |
@@ -70,7 +70,7 @@ jobs:
             firmware/custom/NerdMiner-CYD-Custom/firmware/*/ESP32-2432S028R_firmware.bin
           if-no-files-found: error
       - name: Archive UI fixtures
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: UI-fixtures-${{ github.sha }}
           path: |
